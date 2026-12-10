@@ -35,7 +35,7 @@ const projectVisuals: Record<string, { src: StaticImageData; alt: string }> = {
 
 export default function Home() {
   const cdc = publications[0];
-  const submittedPublications = publications.slice(1, 3);
+  const recentManuscripts = publications.slice(1, 3);
 
   return <Shell>
     <section className="engineering-hero">
@@ -58,10 +58,10 @@ export default function Home() {
     </section>
 
     <section className="home-publications">
-      <div className="home-section-heading"><p className="section-code">01 / Submitted work</p><div><h2>Submitted work</h2><p>Observer-reliability research in corrupted-sensing and robotic state-estimation contexts.</p></div></div>
-      <div className="home-publication-list">{submittedPublications.map((publication) => {
+      <div className="home-section-heading"><p className="section-code">01 / Manuscript updates</p><div><h2>Manuscript updates</h2><p>Observer-reliability research in corrupted-sensing and robotic state-estimation contexts.</p></div></div>
+      <div className="home-publication-list">{recentManuscripts.map((publication) => {
         const href = `/publications/${publication.slug}`;
-        const status = publication.venue?.includes("SII") ? "Submitted · IEEE/SICE SII 2027" : "Submitted · ACC 2027";
+        const status = publication.venue?.includes("SII") ? `${publication.status} · IEEE/SICE SII 2027` : `${publication.status} · ACC 2027`;
         return <article className="home-publication" key={publication.title}>
           <p className="publication-meta">{status}</p>
           <h3><Link href={href}>{publicationDisplayTitles[publication.slug!]}</Link></h3>

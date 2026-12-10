@@ -45,6 +45,9 @@ test("homepage uses the requested opening and foregrounds the accepted CDC paper
   assert.match(html, /arxiv\.org\/abs\/2608\.14925/);
   assert.match(html, /Observer Reliability Under Corrupted Sensing/);
   assert.match(html, /Observer Dynamics in Robotic State Estimation/);
+  assert.match(html, /Accepted · IEEE\/SICE SII 2027/);
+  assert.match(html, /Submitted · ACC 2027/);
+  assert.match(html, /Manuscript updates/);
   assert.match(html, /research\/projects\/robust-estimation\//);
   assert.match(html, /research\/projects\/latent-dynamics\//);
   assert.match(html, /02 \/ Selected projects/);
@@ -84,7 +87,7 @@ test("SII page has distinct framing, compact status, and a disclosure-safe conte
   assert.match(html, /When Corruption Looks Normal: Identical Inputs, Incompatible Observer Actions/);
   assert.match(html, /Aditi Acharya and Andrew Fleck/);
   assert.match(html, /2027 IEEE\/SICE International Symposium on System Integration \(SII 2027\)/);
-  assert.match(html, /<dt>Venue<\/dt>.*<dt>Status<\/dt><dd>Submitted<\/dd>/);
+  assert.match(html, /<dt>Venue<\/dt>.*<dt>Status<\/dt><dd>Accepted<\/dd>/);
   assert.match(html, /Physical sensing.*Measurement interpretation.*Observer dynamics.*Reliability assessment/);
   assert.match(html, /structured corruption/);
   assert.match(html, /publications\/observer-dynamics-robotic-state-estimation/);
@@ -119,7 +122,7 @@ test("research index links every substantive card to a real detail page", async 
   assert.match(html, /Future directions/);
   assert.match(html, /Geophysical State Estimation and Stability Under Forcing and Sparse Sensing/);
   assert.match(html, /This direction combines physics-structured reconstruction of non-stationary geophysical states from sparse observations under external forcing with stability assessment of the reconstructed dynamics/);
-  assert.match(html, /Submitted · SII 2027/);
+  assert.match(html, /Accepted · SII 2027/);
   assert.match(html, /Submitted · ACC 2027/);
   assert.match(html, /Observer Reliability Across Sensing Conditions/);
   assert.match(html, /NONLINEAR OBSERVERS · LEARNED MEASUREMENT GEOMETRY · CORRUPTED SENSING/);

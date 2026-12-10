@@ -60,7 +60,7 @@ export const publications = [
     title: "When Corruption Looks Normal: Identical Inputs, Incompatible Observer Actions",
     authors: "Aditi Acharya and Andrew Fleck",
     venue: "2027 IEEE/SICE International Symposium on System Integration (SII 2027)",
-    status: "Submitted",
+    status: "Accepted",
     detail: null,
     summary: "Studies observer reliability across physical sensing, measurement interpretation, observer dynamics, configurable correction, and downstream reliability assessment.",
     paper: null,

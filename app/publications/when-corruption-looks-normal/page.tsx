@@ -5,7 +5,7 @@ import { Eyebrow, Shell } from "../../components";
 
 const pageTitle = "Observer Reliability Under Corrupted Sensing";
 const manuscriptTitle = "When Corruption Looks Normal: Identical Inputs, Incompatible Observer Actions";
-const description = "A submitted SII 2027 manuscript on observer reliability across sensing, measurement interpretation, observer dynamics, correction, and assessment.";
+const description = "An accepted SII 2027 manuscript on observer reliability across sensing, measurement interpretation, observer dynamics, correction, and assessment.";
 const base = process.env.NEXT_PUBLIC_SITE_URL || "https://afleck18.github.io/andrew-fleck-portfolio";
 const url = `${base}/publications/when-corruption-looks-normal/`;
 
@@ -21,7 +21,7 @@ export default function WhenCorruptionLooksNormal() {
     </header>
     <ContextVisual variant="sii" />
     <section className="paper-layout">
-      <aside><dl><div><dt>Venue</dt><dd>2027 IEEE/SICE International Symposium on System Integration (SII 2027)</dd></div><div><dt>Status</dt><dd>Submitted</dd></div><div><dt>Focus</dt><dd>Observer reliability</dd></div></dl></aside>
+      <aside><dl><div><dt>Venue</dt><dd>2027 IEEE/SICE International Symposium on System Integration (SII 2027)</dd></div><div><dt>Status</dt><dd>Accepted</dd></div><div><dt>Focus</dt><dd>Observer reliability</dd></div></dl></aside>
       <div className="paper-body">
         <section><h2>Project context</h2>
           <p>This manuscript studies observer reliability when physical sensing is affected by structured corruption. Its scope begins with the sensing process itself: how changes in physical measurements pass through the interpretation that relates those measurements to the physical state being estimated. From there, the project considers how the observer&apos;s internal dynamics carry that interpreted information forward and how configurable correction interacts with the measurement stream. The emphasis is on the dependability of the resulting physical state estimate, not simply whether an individual sensor value appears plausible.</p>

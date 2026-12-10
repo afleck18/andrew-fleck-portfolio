@@ -55,7 +55,7 @@ const themes = [
       {
         kind: "publication",
         index: 1,
-        label: "Submitted · SII 2027",
+        label: "Accepted · SII 2027",
         displayTitle: "Observer Reliability Under Corrupted Sensing",
         summary: "Studies observer reliability across physical sensing, measurement interpretation, observer dynamics, configurable correction, and downstream reliability assessment.",
       },
@@ -127,7 +127,7 @@ export default function Research() {
                 return <article className={`theme-item theme-project${visual ? " has-visual" : ""}`} key={publication.title}>
                   <div className="theme-item-content">
                     <p className="theme-item-kicker">{item.label}</p>
-                    {publication.status !== "Submitted" && <span className={`status ${statusClass(publication.status)}`}>{publication.status}</span>}
+                    {!item.label.startsWith(publication.status) && <span className={`status ${statusClass(publication.status)}`}>{publication.status}</span>}
                     <h4>{publicationHref ? <Link href={publicationHref}>{"displayTitle" in item ? item.displayTitle : publication.title}</Link> : publication.title}</h4>
                     {publication.authors && <p className="theme-item-authors">{publication.authors}</p>}
                     {publication.detail && <p className="theme-item-detail">{publication.detail}</p>}
