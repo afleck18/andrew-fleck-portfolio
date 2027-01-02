@@ -43,7 +43,9 @@ test("homepage uses the requested opening and foregrounds the accepted CDC paper
   assert.match(html, /Accepted · IEEE CDC 2026/);
   assert.match(html, /cdc-geometry-contraction-rmse/);
   assert.match(html, /arxiv\.org\/abs\/2608\.14925/);
-  assert.match(html, /Observer Reliability Under Corrupted Sensing/);
+  assert.equal(main.match(/class="featured-paper"/g)?.length, 2);
+  assert.match(main, /When Corruption Looks Normal: Identical Inputs.*Accepted · IEEE CDC 2026/s);
+  assert.ok(main.includes('href="https://arxiv.org/abs/2612.45293"'));
   assert.match(html, /Observer Dynamics in Robotic State Estimation/);
   assert.match(html, /Accepted · IEEE\/SICE SII 2027/);
   assert.match(html, /Submitted · ACC 2027/);
@@ -53,7 +55,7 @@ test("homepage uses the requested opening and foregrounds the accepted CDC paper
   assert.match(html, /02 \/ Selected projects/);
   assert.match(html, /<h2>Selected projects<\/h2>/);
   assert.doesNotMatch(main, /Public projects/);
-  assert.doesNotMatch(main, /When Corruption Looks Normal: Identical Inputs|The Ghost in the Observer|research\/projects\/(?:vision-tracking|ecg-reconstruction)\//);
+  assert.doesNotMatch(main, /The Ghost in the Observer|research\/projects\/(?:vision-tracking|ecg-reconstruction)\//);
   assert.doesNotMatch(html, /Research interests and approach|Research interests<\/span>/);
 });
 
@@ -81,19 +83,19 @@ test("CDC detail preserves the accepted-paper abstract and public resources", as
   assert.match(html, /arXiv DOI/);
 });
 
-test("SII page has distinct framing, compact status, and a disclosure-safe context visual", async () => {
+test("SII page links to the preprint and experimental evidence", async () => {
   const html = await readFile("out/publications/when-corruption-looks-normal/index.html", "utf8");
   assert.match(html, /Observer Reliability Under Corrupted Sensing/);
   assert.match(html, /When Corruption Looks Normal: Identical Inputs, Incompatible Observer Actions/);
   assert.match(html, /Aditi Acharya and Andrew Fleck/);
   assert.match(html, /2027 IEEE\/SICE International Symposium on System Integration \(SII 2027\)/);
   assert.match(html, /<dt>Venue<\/dt>.*<dt>Status<\/dt><dd>Accepted<\/dd>/);
-  assert.match(html, /Physical sensing.*Measurement interpretation.*Observer dynamics.*Reliability assessment/);
-  assert.match(html, /structured corruption/);
+  for (const path of ["abs/2612.45293", "pdf/2612.45293", "html/2612.45293v1#S6"]) {
+    assert.ok(html.includes(`href="https://arxiv.org/${path}"`));
+  }
+  assert.match(html, /Europa simulation/);
+  assert.match(html, /Operation IceBridge/);
   assert.match(html, /publications\/observer-dynamics-robotic-state-estimation/);
-  assert.ok(projectContextWordCount(html) >= 180 && projectContextWordCount(html) <= 240);
-  assert.match(html, /General context diagram; no unpublished result data are shown/);
-  assert.doesNotMatch(html, /<h2>Abstract<\/h2>|DOI|arXiv|Paper ↗|bounded, diagnostically nominal|coherent corruption/);
 });
 
 test("ACC page has a distinct robotic implementation identity without private detail", async () => {

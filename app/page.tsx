@@ -12,15 +12,26 @@ const homeTitle = "Andrew Fleck — Dynamical Systems & Estimation";
 const homeDescription = "Research on how sensing conditions shape state estimation, observer dynamics, and the reliability of downstream assessments.";
 export const metadata: Metadata = { title: { absolute: homeTitle }, description: homeDescription, alternates: { canonical: `${base}/` }, openGraph: { title: homeTitle, description: homeDescription, url: `${base}/`, type: "website" }, twitter: { card: "summary", title: homeTitle, description: homeDescription } };
 
-const publicationSummaries: Record<string, string> = {
-  "when-corruption-looks-normal": "Examines observer reliability across physical sensing, measurement interpretation, observer dynamics, configurable correction, and downstream assessment.",
-  "observer-dynamics-robotic-state-estimation": "Extends the observer-reliability program into a robotic implementation context using Astrobee's native estimator and recorded flight data.",
-};
-
-const publicationDisplayTitles: Record<string, string> = {
-  "when-corruption-looks-normal": "Observer Reliability Under Corrupted Sensing",
-  "observer-dynamics-robotic-state-estimation": "Observer Dynamics in Robotic State Estimation",
-};
+function GainComparison() {
+  return <svg viewBox="0 0 600 300" role="img" aria-label="Europa simulation, Figure 2D. For identical scheduler inputs, acceptable gains on the tested grid span 0 to 0.193 for the ocean and 0.999 to 1 for the internal reflector.">
+    <text x="36" y="43" fontSize="20" fontWeight="700">Acceptable gains for identical inputs</text>
+    <g stroke="#c8d4da" strokeWidth="2">
+      <path d="M38 112H562 M38 192H562"/>
+      {[0,1,2,3,4].map(i => <path key={i} d={`M${38+i*131} 100v105`} strokeDasharray="3 5"/>)}
+    </g>
+    <g fontSize="16" fontWeight="600">
+      <text x="38" y="91">Ocean interface</text><text x="562" y="91" textAnchor="end">0 – 0.193</text>
+      <text x="38" y="171">Internal reflector</text><text x="562" y="171" textAnchor="end">0.999 – 1</text>
+    </g>
+    <path stroke="#006f80" strokeWidth="10" d="M38 112h101.132"/>
+    <path stroke="#b34c1e" strokeWidth="10" d="M561.476 192H562"/>
+    <path stroke="#b34c1e" strokeWidth="3" d="M562 183v18"/>
+    <g fontSize="15" textAnchor="middle" fill="#455c68">
+      {[0,0.25,0.5,0.75,1].map(v => <text key={v} x={38+524*v} y="229">{v}</text>)}
+      <text x="300" y="269">Tested gain · Europa simulation · Fig. 2D</text>
+    </g>
+  </svg>;
+}
 
 const projectVisuals: Record<string, { src: StaticImageData; alt: string }> = {
   "robust-estimation": {
@@ -34,8 +45,7 @@ const projectVisuals: Record<string, { src: StaticImageData; alt: string }> = {
 };
 
 export default function Home() {
-  const cdc = publications[0];
-  const recentManuscripts = publications.slice(1, 3);
+  const [cdc, sii, acc] = publications;
 
   return <Shell>
     <section className="engineering-hero">
@@ -45,32 +55,36 @@ export default function Home() {
         <p>Research on how sensing conditions shape state estimation and the reliability of downstream assessments. Mathematical analysis and computational experiments connect measurement geometry to observer contraction, estimation error, and uncertainty characterization.</p>
         <div className="actions"><Link className="button" href="/research">View research</Link><Link className="text-link" href="/publications">Publications <span aria-hidden="true">→</span></Link></div>
       </div>
-      <aside className="featured-paper" aria-labelledby="featured-cdc-title">
-        <div className="featured-paper-visual"><Image src={cdcGeometryContraction} alt="Sensitivity, contraction-certificate, and observer-RMSE figure from the accepted CDC paper" sizes="(max-width: 950px) min(100vw - 64px, 620px), 420px" priority unoptimized /></div>
+    </section>
+    <section className="featured-papers" aria-label="Accepted papers">
+      {[sii, cdc].map(paper => <article className="featured-paper" key={paper.slug}>
+        <div className="featured-paper-visual">{paper === sii ? <GainComparison /> :
+          <Image src={cdcGeometryContraction} alt="Contraction certificate and observer RMSE as measurement sensitivity varies" unoptimized />}</div>
         <div className="featured-paper-body">
-          <p className="publication-meta">Accepted · IEEE CDC 2026</p>
-          <h2 id="featured-cdc-title"><Link href={`/publications/${cdc.slug}`}>{cdc.title}</Link></h2>
-          <p className="featured-paper-authors">{cdc.authors}</p>
-          <p>Derives the observer error operator induced by learned measurement geometry, identifies when scalar-gain repair is possible, and develops uncertainty-aware contraction certification.</p>
-          <div className="home-card-actions"><Link href={`/publications/${cdc.slug}`}>Paper details →</Link><a href={cdc.paper!} target="_blank" rel="noopener noreferrer">Paper ↗</a></div>
+          <p className="publication-meta">{paper.status + " · " + (paper === sii ? "IEEE/SICE SII 2027" : "IEEE CDC 2026")}</p>
+          <h2><Link href={`/publications/${paper.slug}`}>{paper.title}</Link></h2>
+          <p className="featured-paper-authors">{paper.authors}</p>
+          <p>{paper.summary}</p>
+          <div className="home-card-actions">
+            <Link href={`/publications/${paper.slug}`}>Paper details →</Link>
+            <a href={paper.paper!}>arXiv ↗</a>
+            <a href={paper.pdf!}>PDF ↗</a>
+            {paper.experiments && <a href={paper.experiments}>Experiments ↗</a>}
+          </div>
         </div>
-      </aside>
+      </article>)}
     </section>
 
     <section className="home-publications">
-      <div className="home-section-heading"><p className="section-code">01 / Manuscript updates</p><div><h2>Manuscript updates</h2><p>Observer-reliability research in corrupted-sensing and robotic state-estimation contexts.</p></div></div>
-      <div className="home-publication-list">{recentManuscripts.map((publication) => {
-        const href = `/publications/${publication.slug}`;
-        const status = publication.venue?.includes("SII") ? `${publication.status} · IEEE/SICE SII 2027` : `${publication.status} · ACC 2027`;
-        return <article className="home-publication" key={publication.title}>
-          <p className="publication-meta">{status}</p>
-          <h3><Link href={href}>{publicationDisplayTitles[publication.slug!]}</Link></h3>
-          <p className="home-publication-authors">{publication.authors}</p>
-          {publication.detail && <p className="home-publication-detail">{publication.detail}</p>}
-          <p className="home-publication-summary">{publicationSummaries[publication.slug!]}</p>
-          <div className="home-card-actions"><Link href={href}>Publication details →</Link>{publication.paper && <a href={publication.paper} target="_blank" rel="noopener noreferrer">Paper ↗</a>}</div>
-        </article>;
-      })}</div>
+      <div className="home-section-heading"><p className="section-code">01 / Manuscript updates</p><h2>Submitted work</h2></div>
+      <div className="home-publication-list">
+        <article className="home-publication">
+          <p className="publication-meta">{acc.status + " · ACC 2027"}</p>
+          <h3><Link href={`/publications/${acc.slug}`}>Observer Dynamics in Robotic State Estimation</Link></h3>
+          <p className="home-publication-authors">{acc.authors}</p>
+          <p className="home-publication-summary">{acc.summary}</p>
+        </article>
+      </div>
       <Link className="text-link home-section-link" href="/publications">All publications <span aria-hidden="true">→</span></Link>
     </section>
 

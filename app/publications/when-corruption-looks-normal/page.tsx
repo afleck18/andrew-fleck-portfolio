@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ContextVisual } from "../../ContextVisual";
+import { publications } from "../../data";
 import { Eyebrow, Shell } from "../../components";
 
+const sii = publications[1];
 const pageTitle = "Observer Reliability Under Corrupted Sensing";
-const manuscriptTitle = "When Corruption Looks Normal: Identical Inputs, Incompatible Observer Actions";
-const description = "An accepted SII 2027 manuscript on observer reliability across sensing, measurement interpretation, observer dynamics, correction, and assessment.";
+const manuscriptTitle = sii.title;
+const description = sii.summary;
 const base = process.env.NEXT_PUBLIC_SITE_URL || "https://afleck18.github.io/andrew-fleck-portfolio";
 const url = `${base}/publications/when-corruption-looks-normal/`;
 
@@ -14,19 +15,29 @@ export const metadata: Metadata = { title: pageTitle, description, alternates: {
 export default function WhenCorruptionLooksNormal() {
   return <Shell><article className="paper-detail project-detail">
     <header className="paper-header">
-      <Eyebrow>Manuscript</Eyebrow>
+      <Eyebrow>Paper</Eyebrow>
       <h1>{manuscriptTitle}</h1>
       <p className="project-manuscript-title">{pageTitle}</p>
       <p className="paper-authors">Aditi Acharya and Andrew Fleck</p>
+      <div className="home-card-actions">
+        <a href={sii.paper!}>arXiv:2612.45293 ↗</a>
+        <a href={sii.pdf!}>Download PDF ↗</a>
+        <a href={sii.experiments}>Experiments and figures ↗</a>
+      </div>
     </header>
-    <ContextVisual variant="sii" />
+
     <section className="paper-layout">
       <aside><dl><div><dt>Venue</dt><dd>2027 IEEE/SICE International Symposium on System Integration (SII 2027)</dd></div><div><dt>Status</dt><dd>Accepted</dd></div><div><dt>Focus</dt><dd>Observer reliability</dd></div></dl></aside>
       <div className="paper-body">
-        <section><h2>Project context</h2>
-          <p>This manuscript studies observer reliability when physical sensing is affected by structured corruption. Its scope begins with the sensing process itself: how changes in physical measurements pass through the interpretation that relates those measurements to the physical state being estimated. From there, the project considers how the observer&apos;s internal dynamics carry that interpreted information forward and how configurable correction interacts with the measurement stream. The emphasis is on the dependability of the resulting physical state estimate, not simply whether an individual sensor value appears plausible.</p>
-          <p>The project organizes this setting as a connected engineering chain spanning physical sensing, measurement interpretation, observer dynamics, configurable correction, and downstream reliability assessment. That framing keeps the state estimate at the center of the manuscript. Information availability and observer action selection remain relevant, but they are treated as downstream consequences of the sensing and estimation conditions rather than as the work&apos;s primary subject. The resulting overview connects what occurs at the sensor to how the estimator evolves and how its output should be interpreted before supporting a later technical assessment.</p>
-          <p>Within the broader research program, the SII manuscript is the study centered on corrupted physical sensing and its consequences for observer behavior. It complements the related ACC manuscript, which carries the intervention question into a robotic state-estimation workflow using an existing estimator and recorded flight data. The two projects share a concern with reliable state estimation while examining that concern from distinct system contexts.</p>
+        <section><h2>When can a correction go wrong?</h2>
+          <p>A radar return can look credible even when it comes from the wrong physical boundary. If the observer follows that return, its predictions can agree with the measurements while the estimated depth drifts away from the true depth.</p>
+          <p>The gain scheduler determines how strongly each measurement corrects the estimate. The paper asks whether the inputs it receives preserve enough information to choose a gain that works for every physical situation consistent with those inputs.</p>
+        </section>
+        <section><h2>Experimental evidence</h2>
+          <p><strong>Europa simulation.</strong> In a controlled radar benchmark, the observer followed an internal reflector instead of the ocean boundary for 51.2 km. The depth error reached 748 m without a persistent alarm.</p>
+          <p>In a separate comparison, two cases gave the scheduler identical inputs. One required a gain at or below 0.193 and the other at or above 0.999 on the tested grid. No single gain met both requirements.</p>
+          <p><strong>Operation IceBridge.</strong> Replays of recorded radar data traced how earlier corrections affected later predictions, even after the gains and measurements matched again.</p>
+          <a className="text-link" href={sii.experiments}>Read Section VI on arXiv ↗</a>
         </section>
         <div className="paper-detail-links"><Link className="text-link" href="/publications">← All publications</Link><Link className="text-link" href="/publications/observer-dynamics-robotic-state-estimation">Related ACC manuscript →</Link><Link className="text-link" href="/research/#observer-reliability">Related research theme →</Link></div>
       </div>
